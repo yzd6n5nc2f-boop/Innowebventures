@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { releasedEntries } from './build-scheduled.mjs';
 const queue=JSON.parse(await readFile('editorial/2027-ai-series/queue.json','utf8'));
-test('four Tuesday releases are included only at or after their own UTC release boundary',()=>{
- assert.deepEqual(queue.entries.map(e=>e.post.publishAt.slice(0,10)),['2027-01-12','2027-01-19','2027-01-26','2027-02-02']);
+test('five Tuesday releases are included only at or after their own UTC release boundary',()=>{
+ assert.deepEqual(queue.entries.map(e=>e.post.publishAt.slice(0,10)),['2027-01-12','2027-01-19','2027-01-26','2027-02-02','2027-02-09']);
  for(const [i,e] of queue.entries.entries()){
   const time=Date.parse(e.post.publishAt);
   assert.equal(new Date(time).getUTCDay(),2);

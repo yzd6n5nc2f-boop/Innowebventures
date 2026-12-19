@@ -570,6 +570,142 @@
         "Computer use is a research topic, not asserted as a current Forge OS capability.",
         "No deployment outcomes or customer quotes are claimed."
       ]
+    },
+    {
+      "post": {
+        "slug": "your-ai-needs-a-job-description-and-a-stop-button",
+        "title": "Your AI Needs a Job Description—and a Stop Button",
+        "excerpt": "Useful AI needs defined authority, meaningful approvals and a clear way to stop. Explore practical guardrails for business applications.",
+        "category": "AI Governance",
+        "published": "9 February 2027",
+        "publishAt": "2027-02-09T00:00:00Z",
+        "readTime": "4 min read",
+        "image": "/branding/january-2027/guardrails.png",
+        "imageAlt": "Your AI Needs a Job Description—and a Stop Button. Conceptual blue neural core inside a boundary beside a red stop control.",
+        "sections": [
+          {
+            "paragraphs": [
+              "A member of staff knows that preparing a quotation and committing the business to a contract are different responsibilities. An AI application needs equally clear boundaries.",
+              "The more tools an agent can use, the more important its job description becomes. What may it read, prepare or change? What requires approval? When must it stop?"
+            ]
+          },
+          {
+            "heading": "Describe the authority, not just the outcome",
+            "paragraphs": [
+              "A request such as handle customer enquiries leaves too much undefined. An illustrative application could retrieve approved information and prepare a reply, while a person remains responsible for sending it.",
+              "That scope should name the information sources, permitted tools, excluded requests and person who owns an exception. It should also define what counts as completion. A drafted message and a delivered message are different states.",
+              "At InnoWeb Ventures, we focus on narrow AI with defined guardrails. In the Forge OS direction we are developing, specialist applications are shaped around particular jobs rather than given unrestricted responsibility for the business."
+            ]
+          },
+          {
+            "heading": "A prompt is not a permission system",
+            "paragraphs": [
+              "OWASP’s excessive-agency guidance recommends limiting the functions and permissions available to an agent. If the task only requires reading records, the connected account should not also be able to alter or delete them.",
+              "The application should enforce those limits through its tools and access controls. Instructions remain useful, but they should not be the only thing preventing an unwanted action.",
+              "For an email workflow, that might mean a draft-only tool, a restricted mailbox and a separate approval action. This is an illustrative design, not a report of a customer deployment."
+            ]
+          },
+          {
+            "heading": "Make approval meaningful",
+            "paragraphs": [
+              "A reviewer needs to see the proposed action, its destination and the evidence behind it. An approval should apply to the specific action being reviewed, rather than become open-ended permission for later changes.",
+              "Microsoft Research’s MagenticLite work includes explicit approval at critical points and the ability for users to take control. That research offers a useful reference for interaction design, without proving that every approval mechanism is effective.",
+              "Human oversight should be designed around the workflow. Ask whether the reviewer can understand the proposal, reject it and return it for correction without losing the task."
+            ]
+          },
+          {
+            "heading": "Stopping must lead somewhere",
+            "paragraphs": [
+              "A stop button is only one part of control. Define how cancellation affects work already underway, whether queued actions are prevented and what happens if an external action has already completed.",
+              "Some actions cannot be undone. Activity records, clear statuses and an exception owner help people establish what actually happened. Recovery needs to be planned alongside the normal path.",
+              "Ongoing optimisation and governance should review permissions as the application changes. Before granting another tool, ask which part of the job requires it and how its use will be checked.",
+              "The question for your next AI pilot is concrete: could you explain its authority as clearly as you would explain a new employee’s responsibilities?"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "reviewedAt": "2026-12-19",
+        "reviewType": "Company design perspective with checked primary sources",
+        "sourceIds": [
+          "bounded-agency",
+          "small-agent-research"
+        ],
+        "faq": [
+          {
+            "question": "Can a system prompt enforce every guardrail?",
+            "answer": "No. Permissions and permitted tool actions should also be enforced by the application and connected systems. A prompt is not a substitute for access control."
+          },
+          {
+            "question": "Which actions should need approval?",
+            "answer": "Define this from the consequences and authority of the workflow. Sending an external message, changing an important record or making a commitment may require explicit review."
+          },
+          {
+            "question": "Does stopping an agent reverse its actions?",
+            "answer": "Not necessarily. Stopping can prevent further work, but an action already completed may need a separate recovery process or may be irreversible."
+          },
+          {
+            "question": "How do we keep permissions appropriate?",
+            "answer": "Review access when responsibilities, tools or workflows change. Remove permissions that the application no longer needs and test its boundaries again."
+          }
+        ],
+        "firstHandNotesStatus": "Owner-confirmed focus on narrow AI and guardrails; no measured deployment outcomes claimed."
+      },
+      "links": {
+        "body": [
+          {
+            "section": "Describe the authority, not just the outcome",
+            "paragraph": 2,
+            "anchor": "specialist applications",
+            "to": "/forge-suite"
+          },
+          {
+            "section": "A prompt is not a permission system",
+            "paragraph": 0,
+            "anchor": "OWASP’s excessive-agency guidance",
+            "to": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+          },
+          {
+            "section": "Make approval meaningful",
+            "paragraph": 1,
+            "anchor": "Microsoft Research’s MagenticLite work",
+            "to": "https://www.microsoft.com/en-us/research/blog/magenticlite-magenticbrain-fara1-5-an-agentic-experience-optimized-for-small-models/"
+          },
+          {
+            "section": "Make approval meaningful",
+            "paragraph": 2,
+            "anchor": "Human oversight",
+            "to": "/blog/human-in-the-loop-is-good-system-design"
+          },
+          {
+            "section": "Stopping must lead somewhere",
+            "paragraph": 2,
+            "anchor": "Ongoing optimisation and governance",
+            "to": "/services/optimisation-governance-support"
+          }
+        ],
+        "extra": [],
+        "related": [
+          {
+            "title": "The most dangerous AI agent may follow your instructions",
+            "to": "/blog/the-most-dangerous-ai-agent-may-be-the-one-doing-exactly-what-you-asked"
+          },
+          {
+            "title": "An AI agent needs a destination",
+            "to": "/blog/your-ai-agent-doesnt-need-freedom-it-needs-a-destination"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Your AI Needs a Job Description—and a Stop Button",
+        "description": "Useful AI needs defined authority, meaningful approvals and a clear way to stop. Explore practical guardrails for business applications."
+      },
+      "linkedin": "Your AI needs a job description—and a stop button.\n\nWhat can it read? What can it change? Who approves an important action? What happens when someone stops it?\n\nThese are practical design questions for any business introducing an AI agent. We explore how to make the boundaries clear.\n\nRead the article: {url}\n\n#AIGovernance #AgenticAI #HumanOversight",
+      "editorialNotes": [
+        "Owner confirms narrow AI and defined guardrails.",
+        "Company perspective does not assert a verified permission or cancellation implementation.",
+        "Email example is illustrative; no clients, outcomes or quotes are invented."
+      ]
     }
   ]
 }
