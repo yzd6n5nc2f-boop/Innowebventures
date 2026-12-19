@@ -8,7 +8,9 @@ export function ContextualText({text,links}:{text:string;links:TextLink[]}){
  for(const link of matches){
   if(link.start<cursor)throw new Error('Missing or overlapping contextual anchor: '+link.anchor);
   parts.push(text.slice(cursor,link.start));
-  parts.push(<Link key={`${link.start}-${link.to}`} to={link.to} data-contextual-link="true">{link.anchor}</Link>);
+  parts.push(/^https:\/\//.test(link.to)
+   ? <a key={`${link.start}-${link.to}`} href={link.to} target="_blank" rel="noopener noreferrer" data-external-citation="true">{link.anchor}</a>
+   : <Link key={`${link.start}-${link.to}`} to={link.to} data-contextual-link="true">{link.anchor}</Link>);
   cursor=link.start+link.anchor.length;
  }
  parts.push(text.slice(cursor));return <>{parts.map((part,i)=><Fragment key={i}>{part}</Fragment>)}</>;

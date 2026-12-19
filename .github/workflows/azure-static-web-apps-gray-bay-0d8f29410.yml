@@ -30,6 +30,8 @@ jobs:
         run: npm run test:llm-cost
       - name: Build app
         run: npm run build
+      - name: Check scheduled article embargo
+        run: npm run test:scheduled
       - name: Check approved internal links
         run: npm run test:internal-links
       - name: Check sitemap generation
@@ -62,6 +64,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          npm run test:scheduled
           npm run test:routing
           npm run test:metadata
           npm run test:prerender

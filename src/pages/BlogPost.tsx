@@ -47,7 +47,7 @@ export default function BlogPost() {
           <p>{post.excerpt}</p>
           <p className={styles.reviewNote}>InnoWeb Ventures perspective · no client outcomes are claimed in this article.</p>
           </div>
-          {post.image && <img className={styles.articleImage} src={post.image} alt={post.imageAlt ?? post.title} width={1024} height={1280} />}
+          {post.image && <img className={styles.articleImage} src={post.image} alt={post.imageAlt ?? post.title} width={1536} height={1024} />}
         </header>
 
         <div className={styles.articleBody} data-article-content="true">

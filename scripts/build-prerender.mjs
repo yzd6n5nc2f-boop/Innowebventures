@@ -8,7 +8,7 @@ export async function buildPrerender() {
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
   const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
   const temporaryDirectory = await mkdtemp(path.join(process.cwd(), ".prerender-"));
-  const renderedAt = Date.now();
+  const renderedAt = process.env.BLOG_PUBLICATION_NOW ? Date.parse(process.env.BLOG_PUBLICATION_NOW) : Date.now();
   let count = 0;
   try {
     await build({

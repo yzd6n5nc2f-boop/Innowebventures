@@ -129,7 +129,7 @@ export async function buildLlms() {
   await content("src/content");
   const applications = literalRecords("src/pages/Work.tsx", await readFile("src/pages/Work.tsx", "utf8"))
     .filter((item) => item.url && item.name && item.description);
-  const markdown = generateLlms({ paths, metadata, records, applications });
+  const markdown = generateLlms({ paths, metadata, records, applications, now: process.env.BLOG_PUBLICATION_NOW ? Date.parse(process.env.BLOG_PUBLICATION_NOW) : Date.now() });
   await writeFile("dist/llms.txt", markdown);
   console.log("Generated llms.txt: " + markdown.split("\n").length + " lines, " + (markdown.match(/^- \[/gm) || []).length + " described links; future articles excluded.");
 }

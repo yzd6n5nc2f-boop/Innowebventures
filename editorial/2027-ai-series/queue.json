@@ -1,0 +1,575 @@
+{
+  "sources": {
+    "focused-agents": {
+      "title": "Anthropic: Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "checkedAt": "2026-12-19",
+      "supports": "Explains when simple workflows or agents are appropriate and the trade-offs of added complexity.",
+      "note": ""
+    },
+    "small-agent-research": {
+      "title": "Microsoft Research: MagenticLite and specialist small models",
+      "url": "https://www.microsoft.com/en-us/research/blog/magenticlite-magenticbrain-fara1-5-an-agentic-experience-optimized-for-small-models/",
+      "checkedAt": "2026-12-19",
+      "supports": "Describes experimental small models designed alongside orchestration and computer-use tools.",
+      "note": ""
+    },
+    "model-routing": {
+      "title": "Ong and colleagues: RouteLLM",
+      "url": "https://arxiv.org/abs/2406.18665",
+      "checkedAt": "2026-12-19",
+      "supports": "Studies routing between stronger and weaker models to balance response quality and cost; benchmark findings are not InnoWeb results.",
+      "note": ""
+    },
+    "context-design": {
+      "title": "Anthropic: Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "checkedAt": "2026-12-19",
+      "supports": "Explains selecting and maintaining relevant instructions, tools and information during inference.",
+      "note": ""
+    },
+    "retrieval-research": {
+      "title": "Lewis and colleagues: Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "checkedAt": "2026-12-19",
+      "supports": "Introduces combining a language model with retrieved external information; it does not establish accuracy for a particular business deployment.",
+      "note": ""
+    },
+    "computer-use-research": {
+      "title": "Microsoft Research: Fara-7B computer-use agent",
+      "url": "https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/",
+      "checkedAt": "2026-12-19",
+      "supports": "Describes experimental visual browser interaction and recommends sandboxing and monitoring.",
+      "note": ""
+    },
+    "bounded-agency": {
+      "title": "OWASP: Excessive Agency",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "checkedAt": "2026-12-19",
+      "supports": "Explains risks from excessive tool functionality, permissions and autonomy, with mitigation guidance.",
+      "note": ""
+    }
+  },
+  "entries": [
+    {
+      "post": {
+        "slug": "the-next-ai-breakthrough-might-be-a-smaller-job",
+        "title": "The Next AI Breakthrough Might Be a Smaller Job",
+        "excerpt": "Specialist AI starts with a defined job, relevant knowledge and clear boundaries. Explore what that means for a useful business application.",
+        "category": "Applied AI",
+        "published": "12 January 2027",
+        "publishAt": "2027-01-12T00:00:00Z",
+        "readTime": "4 min read",
+        "image": "/branding/january-2027/smaller-job.png",
+        "imageAlt": "The Next AI Breakthrough Might Be a Smaller Job — conceptual AI illustration.",
+        "sections": [
+          {
+            "paragraphs": [
+              "The AI industry keeps showing us systems that can do more. A business owner has a different question: can this system do the particular job we need, reliably enough to use?",
+              "A convincing answer matters less than a completed task that someone can inspect. That shifts attention towards specialist applications: systems built around a defined purpose, relevant knowledge and permitted actions."
+            ]
+          },
+          {
+            "heading": "Make the job small enough to judge",
+            "paragraphs": [
+              "Consider an illustrative enquiry-handling task. An application gathers the required details, identifies missing information and prepares a response for review. It has a recognisable starting point and an output the business can check.",
+              "Success means more than fluent wording. Did it use the approved information? Did it recognise an exception? Did it stop when the request fell outside its scope? These questions turn a broad AI ambition into requirements for a focused pilot.",
+              "Anthropic’s guidance on building effective agents recommends starting with the simplest workable approach. A fixed workflow may suit a predictable task; greater autonomy brings trade-offs that need justification."
+            ]
+          },
+          {
+            "heading": "Expertise belongs in the application",
+            "paragraphs": [
+              "At InnoWeb Ventures, our approach is to build specialist applications around industry knowledge, business rules and practical workflows. Forge OS is the working environment we are developing around that approach.",
+              "The model supplies language capabilities. The application supplies the task context, tools, checks and approval points. An industry label alone supplies none of those things. Domain experts still need to define what good work looks like.",
+              "Microsoft Research’s MagenticLite work explores small models designed together with their tools and orchestration. It is a research example of system design around capability, rather than a guarantee that a smaller model will suit your workload."
+            ]
+          },
+          {
+            "heading": "Define where the system must stop",
+            "paragraphs": [
+              "Narrow AI describes the scope of the job; it does not necessarily mean a small language model. A focused application can use local or cloud models, with broader capability reserved for steps that need it.",
+              "Our design preference is to define guardrails before expanding the task: approved sources, permitted actions, explicit exclusions and a route back to a person. Controls should be enforced in software and permissions, rather than depend entirely on a prompt.",
+              "Start by writing down the task you would delegate, the evidence you would want back and the decisions you would keep. Workflow discovery gives that conversation a practical starting point."
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "reviewedAt": "2026-12-19",
+        "reviewType": "Company design perspective with checked primary sources",
+        "sourceIds": [
+          "focused-agents",
+          "small-agent-research"
+        ],
+        "faq": [
+          {
+            "question": "Does narrow AI mean a small model?",
+            "answer": "No. Narrow describes the application’s defined purpose and boundaries. Model size is a separate choice that should follow workload testing."
+          },
+          {
+            "question": "Where does industry expertise come from?",
+            "answer": "It comes from approved knowledge, business rules, tools and input from people who understand the work. A general model should not be assumed to know a company’s current procedures."
+          },
+          {
+            "question": "Can the application handle unusual requests?",
+            "answer": "The design should specify which exceptions it can handle and which require review. An unfamiliar or incomplete request should have a visible route to a person."
+          },
+          {
+            "question": "What should a first pilot prove?",
+            "answer": "It should establish whether the complete task meets agreed quality and usability requirements. Review effort and operating cost belong in that assessment."
+          }
+        ],
+        "firstHandNotesStatus": "Based on owner-confirmed design direction; no measured deployment outcomes claimed."
+      },
+      "links": {
+        "body": [
+          {
+            "section": "Expertise belongs in the application",
+            "paragraph": 0,
+            "anchor": "specialist applications",
+            "to": "/forge-suite"
+          },
+          {
+            "section": "Define where the system must stop",
+            "paragraph": 0,
+            "anchor": "local or cloud models",
+            "to": "/services/private-local-llm"
+          },
+          {
+            "section": "Define where the system must stop",
+            "paragraph": 2,
+            "anchor": "Workflow discovery",
+            "to": "/services/platform-discovery"
+          },
+          {
+            "section": "Make the job small enough to judge",
+            "paragraph": 2,
+            "anchor": "Anthropic’s guidance on building effective agents",
+            "to": "https://www.anthropic.com/research/building-effective-agents"
+          },
+          {
+            "section": "Expertise belongs in the application",
+            "paragraph": 2,
+            "anchor": "Microsoft Research’s MagenticLite work",
+            "to": "https://www.microsoft.com/en-us/research/blog/magenticlite-magenticbrain-fara1-5-an-agentic-experience-optimized-for-small-models/"
+          }
+        ],
+        "extra": [],
+        "related": [
+          {
+            "title": "Useful AI starts with the workflow",
+            "to": "/blog/useful-ai-starts-with-the-workflow"
+          },
+          {
+            "title": "Why smaller AI models may matter",
+            "to": "/blog/why-smaller-ai-models-may-matter-more-than-people-think"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "The Next AI Breakthrough Might Be a Smaller Job",
+        "description": "Specialist AI starts with a defined job, relevant knowledge and clear boundaries. Explore what that means for a useful business application."
+      },
+      "linkedin": "The next AI breakthrough for your business might be a smaller job.\n\nA defined task. Relevant industry knowledge. Clear boundaries. A result someone can check.\n\nWe explore why specialist applications deserve attention—and why narrow AI does not necessarily mean a small model.\n\nRead the article: {url}\n\n#AppliedAI #BusinessAutomation #InnoWebVentures",
+      "editorialNotes": [
+        "Owner confirms a focus on narrow AI and defined guardrails.",
+        "Owner describes specialist apps providing industry expertise.",
+        "Forge OS development direction is described without unverified deployment claims."
+      ]
+    },
+    {
+      "post": {
+        "slug": "your-business-doesnt-need-one-ai-brain",
+        "title": "Your Business Doesn’t Need One AI Brain",
+        "excerpt": "Different steps need different capabilities. Explore local and cloud model choices, escalation and the full cost of an AI workflow.",
+        "category": "Applied AI",
+        "published": "19 January 2027",
+        "publishAt": "2027-01-19T00:00:00Z",
+        "readTime": "4 min read",
+        "image": "/branding/january-2027/many-models.png",
+        "imageAlt": "Your Business Doesn’t Need One AI Brain — conceptual AI illustration.",
+        "sections": [
+          {
+            "paragraphs": [
+              "Would you assign every task in your business to the same person, regardless of their skills or the work involved? Choosing one AI model for an entire process deserves similar scrutiny.",
+              "Reading an enquiry, checking a required field, interpreting an unusual request and drafting a response are different activities. They do not automatically need the same treatment."
+            ]
+          },
+          {
+            "heading": "Choose by the step",
+            "paragraphs": [
+              "A fixed check may belong in ordinary software. A language model might help structure an untidy message. A difficult interpretation may justify a more capable model or a person.",
+              "Anthropic’s agent design guidance describes routing as directing different inputs towards suitable specialist handling. The useful business question is which distinctions your process actually needs.",
+              "At InnoWeb Ventures, we favour a choice of local and cloud models around defined tasks. That is a design approach, not a claim that every application needs multiple models."
+            ]
+          },
+          {
+            "heading": "Escalation needs a reason",
+            "paragraphs": [
+              "Imagine an illustrative email workflow. A first stage classifies the enquiry, another retrieves approved information and a drafting stage prepares the reply. A contradiction or unsupported request is sent for review.",
+              "A routing decision could use the request type, a failed validation check or a defined exception. Asking a model whether it feels confident is not sufficient evidence that the answer is correct.",
+              "RouteLLM research examines selecting between models to balance cost and response quality. Its benchmark results support investigating routing; they do not predict savings for a particular company."
+            ]
+          },
+          {
+            "heading": "Local and cloud are operating choices",
+            "paragraphs": [
+              "Private and local LLM deployment can keep selected processing on controlled infrastructure. Cloud models can offer additional capability without running that model on your own machine. Neither choice removes the need to check data handling and permissions.",
+              "Model size alone does not determine price. Hardware use, provider terms, context length, repeated calls and review effort all affect the full workflow cost. A lower-priced response that repeatedly needs correction may be a poor choice.",
+              "Any cloud escalation should respect the same data boundary as the original task. A local-first workflow must not quietly send restricted information to an external model."
+            ]
+          },
+          {
+            "heading": "Test the whole route",
+            "paragraphs": [
+              "Compare candidate designs using the same representative tasks and agreed acceptance conditions. Record failed checks, manual intervention, elapsed time and actual usage, including retries.",
+              "Our Forge OS direction is to support specialist applications with appropriate model choices and clear guardrails. The routing should make those choices understandable and controllable.",
+              "Integration planning should explain what each stage receives, where its output goes and who owns an exception. Better orchestration begins with a process the business can understand."
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "reviewedAt": "2026-12-19",
+        "reviewType": "Company design perspective with checked primary sources",
+        "sourceIds": [
+          "focused-agents",
+          "model-routing"
+        ],
+        "faq": [
+          {
+            "question": "Is using several models always better?",
+            "answer": "No. Routing introduces extra logic, testing and maintenance. Use it when evidence shows a benefit over a simpler design."
+          },
+          {
+            "question": "Does a larger model always cost more?",
+            "answer": "No. Pricing and operating costs depend on the provider, deployment and workload. Compare actual task cost and acceptable quality rather than parameter count alone."
+          },
+          {
+            "question": "Can a local workflow use cloud assistance?",
+            "answer": "Yes, if the data permissions and design allow it. Restricted information should not be sent externally merely because a local stage cannot complete the task."
+          },
+          {
+            "question": "How should escalation work?",
+            "answer": "Use explicit triggers such as missing evidence, failed checks or excluded request types. Define whether the next step is another model or human review."
+          }
+        ],
+        "firstHandNotesStatus": "Based on owner-confirmed design direction; no measured deployment outcomes claimed."
+      },
+      "links": {
+        "body": [
+          {
+            "section": "Choose by the step",
+            "paragraph": 1,
+            "anchor": "Anthropic’s agent design guidance",
+            "to": "https://www.anthropic.com/research/building-effective-agents"
+          },
+          {
+            "section": "Escalation needs a reason",
+            "paragraph": 2,
+            "anchor": "RouteLLM research",
+            "to": "https://arxiv.org/abs/2406.18665"
+          },
+          {
+            "section": "Local and cloud are operating choices",
+            "paragraph": 0,
+            "anchor": "Private and local LLM deployment",
+            "to": "/services/private-local-llm"
+          },
+          {
+            "section": "Test the whole route",
+            "paragraph": 2,
+            "anchor": "Integration planning",
+            "to": "/services/integration-rollout"
+          }
+        ],
+        "extra": [],
+        "related": [
+          {
+            "title": "The hidden cost of AI token usage",
+            "to": "/blog/the-hidden-cost-of-ai-token-usage"
+          },
+          {
+            "title": "How we choose local, cloud or hybrid AI",
+            "to": "/blog/how-innoweb-chooses-local-cloud-or-hybrid-ai"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Your Business Doesn’t Need One AI Brain",
+        "description": "Different steps need different capabilities. Explore local and cloud model choices, escalation and the full cost of an AI workflow."
+      },
+      "linkedin": "Your business doesn’t need one AI brain for every job.\n\nSome steps need rules. Some need a focused model. Others need broader capability—or a person.\n\nThe interesting question is how to make those choices without losing control of cost, quality or private information.\n\nRead the article: {url}\n\n#AIWorkflows #LocalAI #BusinessAutomation",
+      "editorialNotes": [
+        "Owner confirms local and larger cost-effective cloud model choices.",
+        "No model prices, benchmark results or savings are claimed.",
+        "Email workflow is explicitly illustrative."
+      ]
+    },
+    {
+      "post": {
+        "slug": "stop-feeding-ai-everything-give-it-what-matters",
+        "title": "Stop Feeding AI Everything. Give It What Matters.",
+        "excerpt": "Useful business AI needs relevant, current and permitted information. Explore context engineering, retrieval and accountable company knowledge.",
+        "category": "Applied AI",
+        "published": "26 January 2027",
+        "publishAt": "2027-01-26T00:00:00Z",
+        "readTime": "4 min read",
+        "image": "/branding/january-2027/context.png",
+        "imageAlt": "Stop Feeding AI Everything. Give It What Matters. — conceptual AI illustration.",
+        "sections": [
+          {
+            "paragraphs": [
+              "You can give an AI assistant a folder full of company documents and still receive an answer that misses the point. The difficulty may be deciding which information belongs in the task at all.",
+              "A current policy, an old draft and a customer-specific exception are not interchangeable sources. Making all of them available does not establish which one the application should use."
+            ]
+          },
+          {
+            "heading": "Treat context as a design decision",
+            "paragraphs": [
+              "Context includes the instructions, records, conversation and tool results supplied to a model. It shapes what the model has available when producing its next response.",
+              "Anthropic’s context engineering guidance describes curating and maintaining that information throughout an agent’s work. The practical implication is to select useful evidence deliberately, rather than assume more material always produces a better result.",
+              "For a business application, we would first identify the authoritative sources, their owners, how updates are approved and who may access them. These are workflow requirements as much as technical choices."
+            ]
+          },
+          {
+            "heading": "Retrieval is not a truth guarantee",
+            "paragraphs": [
+              "Retrieval-augmented generation combines a language model with information retrieved from an external collection. The original RAG research describes that combination; it does not certify the contents of a company’s document store.",
+              "A system can retrieve the wrong passage, overlook an exception or misinterpret relevant wording. Sources need version control and permissions, while the resulting answer still needs evaluation.",
+              "Consider an illustrative service assistant. Before drafting a response, it retrieves the applicable policy and checks whether the request falls within its scope. If two approved sources disagree, the workflow should expose the conflict and request a decision."
+            ]
+          },
+          {
+            "heading": "Build expertise around the task",
+            "paragraphs": [
+              "Our approach at InnoWeb Ventures is to give specialist applications the knowledge and tools relevant to a defined job. That is part of the Forge OS direction we are developing.",
+              "We would keep enduring instructions separate from changing business records. An app’s purpose may remain stable while prices, policies and responsibilities change. Those changes need an owner and an update process.",
+              "A private deployment can affect where processing happens. It does not automatically solve inaccurate records, outdated policies or inappropriate access. The knowledge process still matters."
+            ]
+          },
+          {
+            "heading": "Ask where the answer came from",
+            "paragraphs": [
+              "A useful review screen should let a person inspect the evidence behind a draft. The design should also distinguish a retrieved fact from a model’s interpretation or a missing piece of information.",
+              "Test with questions whose expected answers are known, including expired policies and conflicting records. Check whether the application respects access boundaries and acknowledges when the evidence is insufficient.",
+              "Ongoing governance should include reviewing the knowledge sources as well as the model. Which document would your team currently trust—and could your AI application make the same distinction?"
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "reviewedAt": "2026-12-19",
+        "reviewType": "Company design perspective with checked primary sources",
+        "sourceIds": [
+          "context-design",
+          "retrieval-research"
+        ],
+        "faq": [
+          {
+            "question": "Is context engineering just writing a prompt?",
+            "answer": "It also covers selecting and maintaining the information, tools and history available during a task. The prompt is one part of that context."
+          },
+          {
+            "question": "Does retrieval make an answer accurate?",
+            "answer": "No. Retrieval can supply relevant evidence, but the source or its interpretation can still be wrong. Test the retrieval and the answer separately."
+          },
+          {
+            "question": "Do we have to retrain a model whenever a policy changes?",
+            "answer": "Not necessarily. A retrieval-based design can update the external source collection instead. The right method depends on the application and needs testing."
+          },
+          {
+            "question": "What happens if the sources disagree?",
+            "answer": "The application should flag the conflict and follow an agreed review route. It should not silently invent a new business rule."
+          }
+        ],
+        "firstHandNotesStatus": "Based on owner-confirmed design direction; no measured deployment outcomes claimed."
+      },
+      "links": {
+        "body": [
+          {
+            "section": "Treat context as a design decision",
+            "paragraph": 1,
+            "anchor": "Anthropic’s context engineering guidance",
+            "to": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+          },
+          {
+            "section": "Retrieval is not a truth guarantee",
+            "paragraph": 0,
+            "anchor": "original RAG research",
+            "to": "https://arxiv.org/abs/2005.11401"
+          },
+          {
+            "section": "Build expertise around the task",
+            "paragraph": 0,
+            "anchor": "specialist applications",
+            "to": "/forge-suite"
+          },
+          {
+            "section": "Build expertise around the task",
+            "paragraph": 2,
+            "anchor": "private deployment",
+            "to": "/services/private-local-llm"
+          },
+          {
+            "section": "Ask where the answer came from",
+            "paragraph": 2,
+            "anchor": "Ongoing governance",
+            "to": "/services/optimisation-governance-support"
+          }
+        ],
+        "extra": [],
+        "related": [
+          {
+            "title": "Why we build AI around the user",
+            "to": "/blog/why-innoweb-builds-ai-around-the-user"
+          },
+          {
+            "title": "Turning a workflow audit into a blueprint",
+            "to": "/blog/turning-a-workflow-audit-into-an-ai-system-blueprint"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Stop Feeding AI Everything",
+        "description": "Useful business AI needs relevant, current and permitted information. Explore context engineering, retrieval and accountable company knowledge."
+      },
+      "linkedin": "More company documents do not automatically mean better AI answers.\n\nWhich policy is current? Which source is authoritative? What is this user allowed to see?\n\nOur next article explores context engineering: giving a specialist application the information that matters for the task.\n\nRead the article: {url}\n\n#ContextEngineering #BusinessAI #KnowledgeManagement",
+      "editorialNotes": [
+        "Owner confirms specialist industry knowledge belongs in the applications.",
+        "Knowledge governance described as design advice, not a verified deployed feature.",
+        "No private documents or customer examples used."
+      ]
+    },
+    {
+      "post": {
+        "slug": "what-happens-when-ai-can-operate-your-software",
+        "title": "What Happens When AI Can Operate Your Software?",
+        "excerpt": "Computer-use agents can interact with software interfaces. Explore the business possibilities, practical limitations and controls needed before deployment.",
+        "category": "Applied AI",
+        "published": "2 February 2027",
+        "publishAt": "2027-02-02T00:00:00Z",
+        "readTime": "4 min read",
+        "image": "/branding/january-2027/computer-use.png",
+        "imageAlt": "What Happens When AI Can Operate Your Software? — conceptual AI illustration.",
+        "sections": [
+          {
+            "paragraphs": [
+              "An assistant that explains where to click leaves the task with you. An agent that can click, type and navigate changes the conversation: it can potentially act inside the software your business already uses.",
+              "That possibility is worth exploring. It also raises a more consequential question than whether the answer sounds convincing: what exactly have you authorised the system to do?"
+            ]
+          },
+          {
+            "heading": "From describing work to attempting it",
+            "paragraphs": [
+              "Microsoft Research’s Fara computer-use research describes an experimental model that interacts visually with web pages. Its release guidance recommends sandboxing, monitoring and avoiding sensitive or high-risk tasks.",
+              "For an SME, the attraction is understandable. Some work happens across interfaces that staff must navigate manually. A computer-use agent could potentially assist with an agreed sequence without a custom integration for every screen.",
+              "An illustrative trial might gather information from a test system and prepare a draft record. That is a test scenario, not a claim about a completed InnoWeb deployment."
+            ]
+          },
+          {
+            "heading": "An interface is a moving target",
+            "paragraphs": [
+              "A changed button, unexpected dialogue or expired login can interrupt a process. The application needs to recognise whether it is still on the intended path and stop when the expected conditions no longer hold.",
+              "Where a stable, appropriately scoped API exists, direct system integration may offer a clearer way to validate inputs and inspect results. Computer use deserves evaluation alongside those options.",
+              "Do not judge a demonstration solely by whether it reaches the last screen. Check the record it created, any side effects, the exceptions it encountered and the information it exposed."
+            ]
+          },
+          {
+            "heading": "Permission must live outside the conversation",
+            "paragraphs": [
+              "OWASP’s guidance on excessive agency identifies risks from unnecessary functionality, permissions and autonomy. A tool that can read a record should not automatically have permission to delete it.",
+              "Our preferred design is to separate preparation from consequential action. A draft can be reviewed; an external message or record change should follow the agreed authority for that workflow.",
+              "The controls should include scoped accounts, allowed actions, activity records and a practical way for a person to intervene. A written instruction alone is not an access boundary."
+            ]
+          },
+          {
+            "heading": "Give the pilot a safe boundary",
+            "paragraphs": [
+              "At InnoWeb Ventures, our focus is narrow AI with defined guardrails. Computer-use research is relevant to that direction, but we are not presenting it as a verified Forge OS feature here.",
+              "Begin with a test environment and non-sensitive information. Agree the allowed screens and actions, failure conditions and approval points. Establish how changes are checked and recovered before expanding the trial.",
+              "Workflow discovery should establish whether operating the interface addresses a worthwhile problem. The opportunity is useful work under clear control, with evidence that the whole process behaves as intended."
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "reviewedAt": "2026-12-19",
+        "reviewType": "Company design perspective with checked primary sources",
+        "sourceIds": [
+          "computer-use-research",
+          "bounded-agency"
+        ],
+        "faq": [
+          {
+            "question": "Is computer use the same as an integration?",
+            "answer": "Computer use interacts through a software interface, while an API integration exchanges data through a defined programmatic interface. Both require permissions, validation and error handling."
+          },
+          {
+            "question": "Could it work with existing business software?",
+            "answer": "Potentially, but compatibility and reliability need testing on that software. Interface changes, authentication and unexpected screens can interrupt the task."
+          },
+          {
+            "question": "Should it send emails automatically?",
+            "answer": "Only where that action has been explicitly authorised within the workflow. A sensible first trial can stop at a draft for human approval."
+          },
+          {
+            "question": "Is this already a Forge OS feature?",
+            "answer": "This article explores the wider research and design questions. It does not claim a demonstrated Forge OS computer-use capability."
+          }
+        ],
+        "firstHandNotesStatus": "Based on owner-confirmed design direction; no measured deployment outcomes claimed."
+      },
+      "links": {
+        "body": [
+          {
+            "section": "From describing work to attempting it",
+            "paragraph": 0,
+            "anchor": "Microsoft Research’s Fara computer-use research",
+            "to": "https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/"
+          },
+          {
+            "section": "An interface is a moving target",
+            "paragraph": 1,
+            "anchor": "direct system integration",
+            "to": "/services/integration-rollout"
+          },
+          {
+            "section": "Permission must live outside the conversation",
+            "paragraph": 0,
+            "anchor": "OWASP’s guidance on excessive agency",
+            "to": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+          },
+          {
+            "section": "Give the pilot a safe boundary",
+            "paragraph": 2,
+            "anchor": "Workflow discovery",
+            "to": "/services/platform-discovery"
+          }
+        ],
+        "extra": [],
+        "related": [
+          {
+            "title": "Human-in-the-loop is good system design",
+            "to": "/blog/human-in-the-loop-is-good-system-design"
+          },
+          {
+            "title": "An AI agent needs a destination",
+            "to": "/blog/your-ai-agent-doesnt-need-freedom-it-needs-a-destination"
+          }
+        ]
+      },
+      "metadata": {
+        "title": "What Happens When AI Can Operate Your Software?",
+        "description": "Computer-use agents can interact with software interfaces. Explore the business possibilities, practical limitations and controls needed before deploymen"
+      },
+      "linkedin": "What changes when AI can operate the software, rather than tell you how to use it?\n\nComputer-use agents open interesting possibilities for existing business systems. They also make permissions, verification and human approval much more important.\n\nWe explore what a sensible first trial should look like.\n\nRead the article: {url}\n\n#AgenticAI #ComputerUse #BusinessAutomation",
+      "editorialNotes": [
+        "Owner confirms narrow AI and defined guardrails.",
+        "Computer use is a research topic, not asserted as a current Forge OS capability.",
+        "No deployment outcomes or customer quotes are claimed."
+      ]
+    }
+  ]
+}

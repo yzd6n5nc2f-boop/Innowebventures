@@ -80,11 +80,17 @@ test("every public document contains exactly the approved searchable title and d
   }
 });
 
-test("default and article sharing images are real 1200 by 630 JPEG assets", async () => {
+test("sharing image types and dimensions match their metadata", async () => {
   const config = JSON.parse(await readFile("src/content/socialMetadata.json", "utf8"));
   const images = new Set([config.defaultImage, ...Object.values(config.images).map((item) => item.image)]);
   for (const image of images) {
     const data = await readFile(`public${image}`);
+    const selected=Object.values(config.images).find(item=>item.image===image);
+    if(selected?.type==="image/png"){
+      assert.equal(data.subarray(1,4).toString(),"PNG",image);
+      assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[selected.width,selected.height],image);
+      continue;
+    }
     assert.equal(data.readUInt16BE(0), 0xffd8, image);
     let dimensions;
     for (let offset = 2; offset < data.length;) {

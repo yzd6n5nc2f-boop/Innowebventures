@@ -15,9 +15,9 @@ export function getSocialMetadata(config, route, metadata) {
       "og:url": url.href,
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": "image/jpeg",
-      "og:image:width": String(config.width),
-      "og:image:height": String(config.height),
+      "og:image:type": selected?.type ?? "image/jpeg",
+      "og:image:width": String(selected?.width ?? config.width),
+      "og:image:height": String(selected?.height ?? config.height),
       "og:image:alt": alt,
     },
     names: {

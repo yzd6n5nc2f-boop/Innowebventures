@@ -2,3 +2,6 @@ node_modules/
 dist/
 tsconfig.tsbuildinfo
 api/local.settings.json
+
+# Private build verification manifest
+.scheduled-build.json
